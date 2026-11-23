@@ -2,8 +2,6 @@
 glab = "latest"
 helm = "latest"
 kubectl = "latest"
-# @getpaseo/cli is an npm global installed into this node's prefix, so a node
-# must always be active or it drops off PATH entirely.
 node = "26.9.0"
 remotectl = "latest"
 terraform = "latest"

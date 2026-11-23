@@ -1,7 +1,7 @@
 # AI
 alias ci="claude -p"
-alias c="happy claude"
-alias cr="happy claude --resume"
+alias c="claude"
+alias cr="claude --resume"
 
 # Yazi
 function y() {

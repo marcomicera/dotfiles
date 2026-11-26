@@ -1,7 +1,19 @@
 # AI
-alias ci="claude -p"
-alias c="claude"
-alias cr="claude --resume"
+function c() {
+  if (( $# == 0 )); then
+    command opencode
+  else
+    command opencode run --format json "$@" | jq -r 'select(.type == "text") | .part.text'
+  fi
+}
+
+cr() {
+  local selected
+  selected=$(opencode session list --format json |
+    jq -r '.[] | [.id, .title] | @tsv' |
+    fzf --no-preview --bind 'focus:ignore' --header='' --delimiter=$'\t' --with-nth=2.. --prompt='Session> ') || return
+  [[ -n "$selected" ]] && opencode --session "${selected%%$'\t'*}"
+}
 
 # Yazi
 function y() {

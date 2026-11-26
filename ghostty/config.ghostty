@@ -5,6 +5,9 @@
 # Both themes ship with Ghostty, and agterm carries the same pair in its own Settings.
 theme = light:Modus Operandi,dark:Modus Vivendi
 
+# Default for new shells; tabs and splits can still inherit the current directory.
+working-directory = ~/git/work
+
 background-opacity = 0.9
 background-blur = 16
 

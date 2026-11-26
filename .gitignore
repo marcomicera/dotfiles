@@ -2,3 +2,4 @@
 nvim.log
 __pycache__/
 *.py[cod]
+/opencode/opencode.json

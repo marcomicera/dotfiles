@@ -89,6 +89,15 @@ magenta "mise"
   symlink "${CWD}"/mise ~/.config/mise/config.toml
 )
 
+# OpenCode
+magenta "OpenCode"
+(
+  OPENCODE_CONFIG_DIR="${XDG_CONFIG_HOME:-${HOME}/.config}/opencode"
+  set -x
+  symlink "${CWD}"/opencode "${OPENCODE_CONFIG_DIR}/cli.json"
+  symlink "${CWD}"/opencode/plugins "${OPENCODE_CONFIG_DIR}/plugins/terminal-title"
+)
+
 # git
 magenta "git"
 (

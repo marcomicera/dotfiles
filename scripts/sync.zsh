@@ -96,6 +96,7 @@ magenta "OpenCode"
   set -x
   symlink "${CWD}"/opencode "${OPENCODE_CONFIG_DIR}/cli.json"
   symlink "${CWD}"/opencode/plugins "${OPENCODE_CONFIG_DIR}/plugins/terminal-title"
+  symlink "${CWD}"/opencode/plugins/agterm-v2 "${OPENCODE_CONFIG_DIR}/plugins/agterm-v2/tui.js"
 )
 
 # git

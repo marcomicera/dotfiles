@@ -50,5 +50,18 @@ Xcode Command Line Tools on macOS). Use `:Lazy restore` if you already have
 plugins installed and want to match the lockfile. Select a Nerd Font in your
 terminal for plugin icons.
 
+## Terminal theme
+
+`make install` links the Ghostty config, Powerlevel10k prompt, and the theme
+files for bat, colorls, fzf, Glow, lazygit, vivid, and Yazi. It saves any theme
+files it replaces with a `.pre-dotfiles` suffix. On macOS, quit and reopen
+Ghostty after installing. The repo uses Modus Operandi in Light appearance and
+Modus Vivendi in Dark appearance, so machines with different appearance settings
+will show different variants.
+
+Ghostty can also read other local config files. If the installed theme doesn't
+appear, check those files for competing `theme`, `background`, `foreground`, or
+`palette` settings.
+
 ## References
 - [dotfiles.github.io](https://dotfiles.github.io/)

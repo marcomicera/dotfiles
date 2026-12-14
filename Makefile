@@ -33,8 +33,13 @@ install:
 			return; \
 		fi; \
 		if [ -e "$$target" ] || [ -L "$$target" ]; then \
-			echo "Refusing to replace $$target" >&2; \
-			exit 1; \
+			backup="$$target.pre-dotfiles"; \
+			if [ "$${3:-}" != backup ] || [ -d "$$target" ] || [ -e "$$backup" ] || [ -L "$$backup" ]; then \
+				echo "Refusing to replace $$target" >&2; \
+				exit 1; \
+			fi; \
+			mv "$$target" "$$backup"; \
+			echo "Backed up $$target to $$backup"; \
 		fi; \
 		mkdir -p "$$(dirname "$$target")"; \
 		ln -s "$$source" "$$target"; \
@@ -43,7 +48,22 @@ install:
 	for name in signing-personal.conf bitwarden-ssh-sign; do \
 		install_link "$$repo/git/$$name" "$$HOME/.config/git/$$name"; \
 	done; \
-	install_link "$$repo/nvim" "$${XDG_CONFIG_HOME:-$$HOME/.config}/nvim"
+	config_dir="$${XDG_CONFIG_HOME:-$$HOME/.config}"; \
+	install_link "$$repo/nvim" "$$config_dir/nvim"; \
+	ghostty_dir="$$config_dir/ghostty"; \
+	if [ "$(UNAME)" = Darwin ]; then \
+		ghostty_dir="$$HOME/Library/Application Support/com.mitchellh.ghostty"; \
+	fi; \
+	install_link "$$repo/ghostty/config.ghostty" "$$ghostty_dir/config.ghostty" backup; \
+	install_link "$$repo/zsh/.p10k.zsh" "$$HOME/.p10k.zsh" backup; \
+	for name in bat/config bat/themes/modus_operandi.tmTheme bat/themes/modus_vivendi.tmTheme \
+		colorls/dark_colors.yaml fzf/config glow/glow.yml glow/modus.json \
+		lazygit/config.yml vivid/modus.ls_colors yazi/theme.toml; do \
+		install_link "$$repo/.config/$$name" "$$config_dir/$$name" backup; \
+	done; \
+	if command -v bat >/dev/null; then \
+		bat cache --build >/dev/null; \
+	fi
 	@set -e; \
 	set --; \
 	if ! nvim --clean --headless '+lua if vim.fn.has("nvim-0.12") == 0 then vim.cmd("cquit") end' +qa >/dev/null 2>&1; then \

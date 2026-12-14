@@ -87,6 +87,7 @@ magenta "mise"
 (
   set -x
   symlink "${CWD}"/mise ~/.config/mise/config.toml
+  symlink "${CWD}"/mise ~/.config/mise/config.work.toml
 )
 
 # OpenCode

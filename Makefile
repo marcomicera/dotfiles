@@ -23,6 +23,25 @@ all:
 	$(MAKE) status
 	$(MAKE) diff
 
+.PHONY: install
+install:
+	@set -e; \
+	git_dir="$(abspath $(SCRIPTS)/../git)"; \
+	config_dir="$$HOME/.config/git"; \
+	mkdir -p "$$config_dir"; \
+	for name in signing-personal.conf bitwarden-ssh-sign; do \
+		source="$$git_dir/$$name"; \
+		target="$$config_dir/$$name"; \
+		if [ -L "$$target" ] && [ "$$(readlink "$$target")" = "$$source" ]; then \
+			continue; \
+		fi; \
+		if [ -e "$$target" ] || [ -L "$$target" ]; then \
+			echo "Refusing to replace $$target" >&2; \
+			exit 1; \
+		fi; \
+		ln -s "$$source" "$$target"; \
+	done
+
 .PHONY: sync
 .SILENT: sync
 sync:

@@ -5,10 +5,6 @@
     <img src="img/preview.png"/>
 </p>
 
-## Manual imports
-
-- Rectangle (into [`.config/rectangle/RectangleConfig.json`](.config/rectangle/RectangleConfig.json))
-
 ## Dependencies
 
 - [Oh My Zsh](https://github.com/ohmyzsh/ohmyzsh)
@@ -18,12 +14,32 @@
 
 ## Laptop setup
 
-`make install` runs `install-packages`, `install-git`, `install-neovim`, and
-`install-themes` in that order. You can also run any of those targets on its own.
+`make install` configures a laptop from the checkout. Each step can also run on
+its own:
+
+- `install-shell`: Zsh settings, aliases, functions, and completions. Oh My Zsh
+  and its optional plugins are used if already installed.
+- `install-git`: Shared Git settings and ignore file, plus the SSH signing and
+  Bitwarden configuration.
+- `install-neovim`: Links the committed LazyVim configuration.
+- `install-themes`: Ghostty and CLI themes, bat cache, and Ghostty terminfo if
+  Ghostty is installed in `/Applications`.
+- `install-cli`: Mise, OpenCode, k9s, Yazi, nano, and Spotify TUI configuration.
+- `install-apps` (macOS): agterm, VSCodium, SmartGit, and Rectangle settings.
+
+The installer doesn't install software from package or extension inventories.
+Install the applications and tools you want separately. Existing configs that
+are replaced are backed up with a `.pre-dotfiles` suffix; the installer stops if
+that backup already exists. Existing Neovim directories are left in place.
+
+agterm and SmartGit get local copies of their writable settings on first setup.
+Rectangle reads its import file on the next launch; confirm the import if asked.
+In agterm, use **Help → Install Agent Status Hooks** to generate the hooks for
+that Mac. OpenCode credentials and service state are configured locally.
 
 ## Git signing
 
-`make sync` installs the signing configuration. Repositories under `~/git/personal/`
+`make install-git` installs the signing configuration. Repositories under `~/git/personal/`
 sign through the Bitwarden desktop SSH agent. Enable the agent on both laptops,
 import the personal SSH key as a Bitwarden SSH key item, and keep its public key
 as `user.signingKey` in `~/.gitconfig-personal` (alongside your personal email).
@@ -34,7 +50,7 @@ their SSH remote URLs and register the public key you want to authenticate with
 as an **Authentication Key** on GitHub. A **Signing Key** registration alone
 doesn't grant repository access. To bootstrap this public checkout before SSH
 authentication works, run `git pull --ff-only https://github.com/marcomicera/dotfiles.git zsh`
-once; this leaves `origin` unchanged. Run `make sync` if the config links aren't
+once; this leaves `origin` unchanged. Run `make install-git` if the config links aren't
 already installed on that laptop.
 
 Repositories under `~/git/work/` sign through 1Password. Keep the work email and
@@ -43,10 +59,9 @@ use `~/.ssh/allowed_signers` for local signature verification.
 
 ## Neovim
 
-Run `make install`, then open `nvim`. The installer links the `nvim/` config and
-uses Homebrew for any missing Neovim dependencies (`neovim`, `ripgrep`, `fd`,
-`lazygit`, and `tree-sitter-cli`). If you already have a different Neovim config,
-move it aside before running the installer.
+With Neovim 0.12+, `ripgrep`, `fd`, `lazygit`, and `tree-sitter-cli` available,
+run `make install`, then open `nvim`. If you already have a different Neovim
+config, move it aside before running the installer.
 
 On first launch, LazyVim installs the plugins pinned in `nvim/lazy-lock.json`,
 and sets up its Tree-sitter parsers and Mason tools. Allow the first launch to

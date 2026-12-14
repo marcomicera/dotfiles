@@ -11,18 +11,23 @@ export DISABLE_AUTO_UPDATE=true
 # for login shells; the fallback covers the rest. Used instead of `brew --prefix`
 # below, which costs ~85 ms per call.
 export HOMEBREW_PREFIX="${HOMEBREW_PREFIX:-/opt/homebrew}"
+export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 
 # Powerlevel10k
-if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-    source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+_p10k_theme="$HOMEBREW_PREFIX/opt/powerlevel10k/share/powerlevel10k/powerlevel10k.zsh-theme"
+if [[ -r "$_p10k_theme" ]]; then
+    if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+        source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+    fi
+    [[ ! -r ~/.p10k.zsh ]] || source ~/.p10k.zsh
+    source "$_p10k_theme"
 fi
-[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
-source "${HOMEBREW_PREFIX}"/opt/powerlevel10k/share/powerlevel10k/powerlevel10k.zsh-theme
+unset _p10k_theme
 
 # My binaries
 export PATH="${HOME}/bin:${PATH}"
 
-fPATH+=:$HOMEBREW_PREFIX/share/zsh/site-functions
+fpath+=("$XDG_CONFIG_HOME/zsh/completions" "$HOMEBREW_PREFIX/share/zsh/site-functions")
 
 plugins=(
 	docker
@@ -30,10 +35,6 @@ plugins=(
     gh
     # git
     kubectl
-    fzf-tab
-    zsh-autosuggestions
-    zsh-syntax-highlighting
-	zsh-fzf-history-search
 )
 
 # LS_COLORS for tree (and anything else that reads it), from vivid's ansi theme:
@@ -46,9 +47,21 @@ _ls_colors_file="${XDG_CONFIG_HOME:-$HOME/.config}/vivid/modus.ls_colors"
 unset _ls_colors_file
 
 export ZSH="${HOME}/.oh-my-zsh"
-export ZSH_CUSTOM=$ZSH/custom
+export ZSH_CUSTOM="${ZSH_CUSTOM:-$ZSH/custom}"
 ZSH_THEME="" # theme loaded from Homebrew above
-source $ZSH/oh-my-zsh.sh
+if [[ -r "$ZSH/oh-my-zsh.sh" ]]; then
+    for _plugin in fzf-tab zsh-autosuggestions zsh-syntax-highlighting zsh-fzf-history-search; do
+        if [[ -r "$ZSH_CUSTOM/plugins/$_plugin/$_plugin.plugin.zsh" || -r "$ZSH/plugins/$_plugin/$_plugin.plugin.zsh" ]]; then
+            plugins+=("$_plugin")
+        fi
+    done
+    unset _plugin
+    source "$ZSH/oh-my-zsh.sh"
+else
+    autoload -Uz compinit bashcompinit
+    compinit -i
+    bashcompinit
+fi
 
 export VISUAL='nvim'
 export EDITOR='nvim'
@@ -107,15 +120,17 @@ source ~/.functions
 PATH+=:"${KREW_ROOT:-$HOME/.krew}/bin"
 
 # Work-related
-source ~/.work
+[[ ! -r ~/.work ]] || source ~/.work
 
 # TeX (basictex)
 # /etc/paths.d/TeX covers login shells via path_helper; this covers the rest
 [[ ":$PATH:" == *":/Library/TeX/texbin:"* ]] || PATH+=:/Library/TeX/texbin
 
 # Use bat for man pages
-export MANPAGER="sh -c 'col -bx | bat -l man -p --paging=always'"
-export MANROFFOPT='-c'
+if (( $+commands[bat] )); then
+    export MANPAGER="sh -c 'col -bx | bat -l man -p --paging=always'"
+    export MANROFFOPT='-c'
+fi
 
 ##############
 # START      #
@@ -124,9 +139,6 @@ export MANROFFOPT='-c'
 
 # Default editor
 export KUBE_EDITOR="codium --wait"
-
-# k9s
-export XDG_CONFIG_HOME=~/.config
 
 ##############
 # END        #
@@ -193,7 +205,9 @@ source ~/.aliases
 # export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"
 
 # zoxide
-eval "$(zoxide init --cmd cd zsh)" # completion
+if (( $+commands[zoxide] )); then
+    eval "$(zoxide init --cmd cd zsh)" # completion
+fi
 
 # >>> agterm agent-status >>>
 _agterm_integration="${XDG_CONFIG_HOME:-$HOME/.config}/agterm/agent-status/shell/integration.sh"

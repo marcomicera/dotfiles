@@ -28,7 +28,7 @@ define install_link
 	install_link() { \
 		source="$$1"; \
 		target="$$2"; \
-		if [ -L "$$target" ] && [ "$$(readlink "$$target")" = "$$source" ]; then \
+		if [ -L "$$target" ] && [ "$$(readlink "$$target")" = "$$source" ] || [ "$$source" -ef "$$target" ]; then \
 			return; \
 		fi; \
 		if [ -e "$$target" ] || [ -L "$$target" ]; then \
@@ -47,31 +47,29 @@ endef
 
 .PHONY: install
 install:
-	$(MAKE) install-packages
+	$(MAKE) install-shell
 	$(MAKE) install-git
 	$(MAKE) install-neovim
 	$(MAKE) install-themes
+	$(MAKE) install-cli
+	$(MAKE) install-apps
 
-.PHONY: install-packages
-install-packages:
-	@set -e; \
-	set --; \
-	if ! nvim --clean --headless '+lua if vim.fn.has("nvim-0.12") == 0 then vim.cmd("cquit") end' +qa >/dev/null 2>&1; then \
-		set -- "$$@" neovim; \
-	fi; \
-	command -v rg >/dev/null || set -- "$$@" ripgrep; \
-	command -v fd >/dev/null || set -- "$$@" fd; \
-	command -v lazygit >/dev/null || set -- "$$@" lazygit; \
-	command -v tree-sitter >/dev/null || set -- "$$@" tree-sitter-cli; \
-	if [ "$$#" -gt 0 ]; then \
-		command -v brew >/dev/null || { echo "Install Homebrew or add these packages to PATH: $$*" >&2; exit 1; }; \
-		brew install "$$@"; \
-	fi
+.PHONY: install-shell
+install-shell:
+	@set -e; $(install_link) \
+	repo="$(DOTFILES_DIR)"; \
+	for name in .aliases .completions .functions .fzf.zsh .hushlogin .zshrc; do \
+		install_link "$$repo/zsh/$$name" "$$HOME/$$name" backup; \
+	done; \
+	for completion in "$$repo"/.oh-my-zsh/completions/*.zsh; do \
+		install_link "$$completion" "$${XDG_CONFIG_HOME:-$$HOME/.config}/zsh/completions/$${completion##*/}" backup; \
+	done
 
 .PHONY: install-git
 install-git:
 	@set -e; $(install_link) \
-	for name in signing-personal.conf bitwarden-ssh-sign; do \
+	install_link "$(DOTFILES_DIR)/git/.gitconfig" "$$HOME/.gitconfig" backup; \
+	for name in ignore signing-personal.conf signing-work.conf bitwarden-ssh-sign; do \
 		install_link "$(DOTFILES_DIR)/git/$$name" "$$HOME/.config/git/$$name"; \
 	done
 
@@ -98,7 +96,48 @@ install-themes:
 	done; \
 	if command -v bat >/dev/null; then \
 		bat cache --build >/dev/null; \
+	fi; \
+	ghostty_terminfo='/Applications/Ghostty.app/Contents/Resources/terminfo'; \
+	if [ -d "$$ghostty_terminfo" ] && command -v infocmp >/dev/null && command -v tic >/dev/null; then \
+		if entry=$$(TERMINFO="$$ghostty_terminfo" infocmp -x xterm-ghostty); then \
+			mkdir -p "$$HOME/.terminfo"; \
+			printf '%s\n' "$$entry" | tic -x -o "$$HOME/.terminfo" -; \
+		fi; \
 	fi
+
+.PHONY: install-cli
+install-cli:
+	@set -e; $(install_link) \
+	repo="$(DOTFILES_DIR)"; \
+	config_dir="$${XDG_CONFIG_HOME:-$$HOME/.config}"; \
+	install_link "$$repo/.nanorc" "$$HOME/.nanorc" backup; \
+	for name in config.toml config.work.toml; do \
+		install_link "$$repo/mise/$$name" "$$config_dir/mise/$$name" backup; \
+	done; \
+	for name in k9s/config.yaml k9s/plugins.yaml k9s/views.yaml k9s/node-util \
+		yazi/init.lua yazi/keymap.toml yazi/yazi.toml; do \
+		install_link "$$repo/.config/$$name" "$$config_dir/$$name" backup; \
+	done; \
+	install_link "$$repo/spotify-tui/config.yml" "$$config_dir/spotify-tui/config.yml" backup; \
+	for name in cli.json plugins/terminal-title/tui.js plugins/agterm-v2/tui.js; do \
+		install_link "$$repo/opencode/$$name" "$$config_dir/opencode/$$name" backup; \
+	done
+
+.PHONY: install-apps
+install-apps:
+ifeq ($(UNAME), Darwin)
+	@set -e; $(install_link) \
+	repo="$(DOTFILES_DIR)"; \
+	for name in ghostty.conf hooks.conf keymap.conf restore-denylist.conf scripts/close-pane.sh; do \
+		install_link "$$repo/agterm/$$name" "$$HOME/.config/agterm/$$name" backup; \
+	done; \
+	for name in settings.json keybindings.json; do \
+		install_link "$$repo/codium/$$name" "$$HOME/Library/Application Support/VSCodium/User/$$name" backup; \
+	done; \
+	install_link "$$repo/bin/sm" "$$HOME/bin/sm" backup; \
+	install_link "$$repo/git/smartgit/smartgit.vmoptions" "$$HOME/Library/Preferences/SmartGit/smartgit.vmoptions" backup; \
+	sh "$(SCRIPTS)/install-app-settings.sh" "$$repo"
+endif
 
 .PHONY: sync
 .SILENT: sync

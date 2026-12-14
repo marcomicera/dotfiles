@@ -2,8 +2,10 @@
 # ---------
 # Auto-completion
 # ---------------
-[[ $- == *i* ]] && source "$(brew --prefix)/opt/fzf/shell/completion.zsh" 2>/dev/null
+_fzf_shell="$HOMEBREW_PREFIX/opt/fzf/shell"
+[[ -o interactive && -r "$_fzf_shell/completion.zsh" ]] && source "$_fzf_shell/completion.zsh"
 
 # Key bindings
 # ------------
-source "$(brew --prefix)/opt/fzf/shell/key-bindings.zsh" 2>/dev/null
+[[ ! -r "$_fzf_shell/key-bindings.zsh" ]] || source "$_fzf_shell/key-bindings.zsh"
+unset _fzf_shell

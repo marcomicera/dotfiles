@@ -34,6 +34,10 @@ alias sm.='sm .'
 # bat for code; glow for markdown (style from ~/.config/glow/glow.yml)
 unalias cat 2>/dev/null
 cat() {
+  if (( ! $+commands[bat] )); then
+    command cat "$@"
+    return
+  fi
   if (( $# == 0 )); then
     command bat
     return
@@ -46,16 +50,26 @@ cat() {
       *) command bat "$@"; return ;;
     esac
   done
-  for f in "$@"; do command glow "$f"; done
+  if (( $+commands[glow] )); then
+    for f in "$@"; do command glow "$f"; done
+  else
+    command bat "$@"
+  fi
 }
 
 # ls (function = lazy-load colorls, saves ~9ms at shell init)
 unalias ls 2>/dev/null
-ls() { command colorls --git-status --group-directories-first "$@" }
+ls() {
+  if (( $+commands[colorls] )); then
+    command colorls --git-status --group-directories-first "$@"
+  else
+    command ls "$@"
+  fi
+}
 alias sl="ls"
 
 # ls + hidden files + long format
-alias l="ls --long --almost-all"
+alias l="ls -lA"
 alias ll="l"
 alias lll="l"
 
@@ -63,7 +77,9 @@ alias lll="l"
 alias grepi='grep -i'
 
 # diff
-alias diff='delta'
+if (( $+commands[delta] )); then
+  alias diff='delta'
+fi
 
 # ag (The Silver Searcher)
 # alias ag="ag --context 3 --unrestricted"

@@ -36,5 +36,19 @@ Repositories under `~/git/work/` sign through 1Password. Keep the work email and
 public signing key in `~/.gitconfig-work` on the work laptop only. Both identities
 use `~/.ssh/allowed_signers` for local signature verification.
 
+## Neovim
+
+Run `make install`, then open `nvim`. The installer links the `nvim/` config and
+uses Homebrew for any missing Neovim dependencies (`neovim`, `ripgrep`, `fd`,
+`lazygit`, and `tree-sitter-cli`). If you already have a different Neovim config,
+move it aside before running the installer.
+
+On first launch, LazyVim installs the plugins pinned in `nvim/lazy-lock.json`,
+and sets up its Tree-sitter parsers and Mason tools. Allow the first launch to
+finish downloading and building them; Tree-sitter needs a C compiler (the
+Xcode Command Line Tools on macOS). Use `:Lazy restore` if you already have
+plugins installed and want to match the lockfile. Select a Nerd Font in your
+terminal for plugin icons.
+
 ## References
 - [dotfiles.github.io](https://dotfiles.github.io/)

@@ -26,21 +26,37 @@ all:
 .PHONY: install
 install:
 	@set -e; \
-	git_dir="$(abspath $(SCRIPTS)/../git)"; \
-	config_dir="$$HOME/.config/git"; \
-	mkdir -p "$$config_dir"; \
-	for name in signing-personal.conf bitwarden-ssh-sign; do \
-		source="$$git_dir/$$name"; \
-		target="$$config_dir/$$name"; \
+	install_link() { \
+		source="$$1"; \
+		target="$$2"; \
 		if [ -L "$$target" ] && [ "$$(readlink "$$target")" = "$$source" ]; then \
-			continue; \
+			return; \
 		fi; \
 		if [ -e "$$target" ] || [ -L "$$target" ]; then \
 			echo "Refusing to replace $$target" >&2; \
 			exit 1; \
 		fi; \
+		mkdir -p "$$(dirname "$$target")"; \
 		ln -s "$$source" "$$target"; \
-	done
+	}; \
+	repo="$(abspath $(SCRIPTS)/..)"; \
+	for name in signing-personal.conf bitwarden-ssh-sign; do \
+		install_link "$$repo/git/$$name" "$$HOME/.config/git/$$name"; \
+	done; \
+	install_link "$$repo/nvim" "$${XDG_CONFIG_HOME:-$$HOME/.config}/nvim"
+	@set -e; \
+	set --; \
+	if ! nvim --clean --headless '+lua if vim.fn.has("nvim-0.12") == 0 then vim.cmd("cquit") end' +qa >/dev/null 2>&1; then \
+		set -- "$$@" neovim; \
+	fi; \
+	command -v rg >/dev/null || set -- "$$@" ripgrep; \
+	command -v fd >/dev/null || set -- "$$@" fd; \
+	command -v lazygit >/dev/null || set -- "$$@" lazygit; \
+	command -v tree-sitter >/dev/null || set -- "$$@" tree-sitter-cli; \
+	if [ "$$#" -gt 0 ]; then \
+		command -v brew >/dev/null || { echo "Install Homebrew or add these packages to PATH: $$*" >&2; exit 1; }; \
+		brew install "$$@"; \
+	fi
 
 .PHONY: sync
 .SILENT: sync

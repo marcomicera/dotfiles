@@ -106,6 +106,9 @@ magenta "git"
   set -x
   symlink "${CWD}"/git ~/.gitconfig
   symlink "${CWD}"/git ~/.config/git/ignore
+  symlink "${CWD}"/git ~/.config/git/bitwarden-ssh-sign
+  symlink "${CWD}"/git ~/.config/git/signing-personal.conf
+  symlink "${CWD}"/git ~/.config/git/signing-work.conf
 #   symlink "${CWD}"/.gnupg ~/.gnupg/gpg*.conf 
 )
 

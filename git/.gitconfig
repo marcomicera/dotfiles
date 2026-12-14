@@ -3,7 +3,6 @@
 	gpgSign = true
 [gpg "ssh"]
 	allowedSignersFile = ~/.ssh/allowed_signers
-	program = "/Applications/1Password.app/Contents/MacOS/op-ssh-sign"
 [tag]
 	gpgSign = true
 [gpg]
@@ -11,8 +10,10 @@
 [user]
 	name = Marco Micera
 [includeIf "gitdir:~/git/personal/"]
+    path = ~/.config/git/signing-personal.conf
     path = ~/.gitconfig-personal
 [includeIf "gitdir:~/git/work/"]
+    path = ~/.config/git/signing-work.conf
     path = ~/.gitconfig-work
 	
 # UI and helpers

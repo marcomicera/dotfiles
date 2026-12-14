@@ -1,0 +1,18 @@
+#!/bin/sh
+
+# Git also invokes this program to verify signatures, which needs no agent.
+if [ "$1" = -Y ] && [ "$2" = sign ]; then
+    # The App Store and standalone versions use different sockets.
+    app_store_socket="$HOME/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock"
+    standalone_socket="$HOME/.bitwarden-ssh-agent.sock"
+    if [ -S "$app_store_socket" ]; then
+        export SSH_AUTH_SOCK="$app_store_socket"
+    elif [ -S "$standalone_socket" ]; then
+        export SSH_AUTH_SOCK="$standalone_socket"
+    else
+        echo 'Bitwarden SSH agent socket not found. Open Bitwarden and enable its SSH agent.' >&2
+        exit 1
+    fi
+fi
+
+exec /usr/bin/ssh-keygen "$@"

@@ -1,7 +1,6 @@
 #!/bin/sh
 
-# Git also invokes this program to verify signatures, which needs no agent.
-if [ "$1" = -Y ] && [ "$2" = sign ]; then
+use_bitwarden_agent() {
     # The App Store and standalone versions use different sockets.
     app_store_socket="$HOME/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock"
     standalone_socket="$HOME/.bitwarden-ssh-agent.sock"
@@ -13,6 +12,18 @@ if [ "$1" = -Y ] && [ "$2" = sign ]; then
         echo 'Bitwarden SSH agent socket not found. Open Bitwarden and enable its SSH agent.' >&2
         exit 1
     fi
+}
+
+if [ "$1" = --ssh ]; then
+    shift
+    use_bitwarden_agent
+    # Override an IdentityAgent in ~/.ssh/config, leaving other SSH settings intact.
+    exec /usr/bin/ssh -o IdentityAgent=SSH_AUTH_SOCK "$@"
+fi
+
+# Git uses the same program to verify signatures, which needs no agent.
+if [ "$1" = -Y ] && [ "$2" = sign ]; then
+    use_bitwarden_agent
 fi
 
 exec /usr/bin/ssh-keygen "$@"

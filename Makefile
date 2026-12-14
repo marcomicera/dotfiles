@@ -18,7 +18,6 @@ endif
 .PHONY: all
 # .SILENT: all
 all:
-	$(MAKE) submodules
 	$(MAKE) sync NO_GIT_INFO=1
 	$(MAKE) import NO_GIT_INFO=1
 	$(MAKE) status
@@ -197,7 +196,3 @@ gitleaks: start-colima
 		--verbose \
 		--redact \
 		detect
-
-.PHONY: submodules
-submodules:
-	git submodule update --init --recursive

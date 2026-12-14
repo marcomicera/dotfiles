@@ -1,5 +1,6 @@
 # https://stackoverflow.com/a/23324703
 SCRIPTS = $(shell dirname $(realpath $(firstword $(MAKEFILE_LIST))))/scripts
+DOTFILES_DIR := $(abspath $(SCRIPTS)/..)
 
 # Open command
 ifeq ($(OS), Windows_NT)
@@ -23,9 +24,7 @@ all:
 	$(MAKE) status
 	$(MAKE) diff
 
-.PHONY: install
-install:
-	@set -e; \
+define install_link
 	install_link() { \
 		source="$$1"; \
 		target="$$2"; \
@@ -43,13 +42,49 @@ install:
 		fi; \
 		mkdir -p "$$(dirname "$$target")"; \
 		ln -s "$$source" "$$target"; \
-	}; \
-	repo="$(abspath $(SCRIPTS)/..)"; \
+	};
+endef
+
+.PHONY: install
+install:
+	$(MAKE) install-packages
+	$(MAKE) install-git
+	$(MAKE) install-neovim
+	$(MAKE) install-themes
+
+.PHONY: install-packages
+install-packages:
+	@set -e; \
+	set --; \
+	if ! nvim --clean --headless '+lua if vim.fn.has("nvim-0.12") == 0 then vim.cmd("cquit") end' +qa >/dev/null 2>&1; then \
+		set -- "$$@" neovim; \
+	fi; \
+	command -v rg >/dev/null || set -- "$$@" ripgrep; \
+	command -v fd >/dev/null || set -- "$$@" fd; \
+	command -v lazygit >/dev/null || set -- "$$@" lazygit; \
+	command -v tree-sitter >/dev/null || set -- "$$@" tree-sitter-cli; \
+	if [ "$$#" -gt 0 ]; then \
+		command -v brew >/dev/null || { echo "Install Homebrew or add these packages to PATH: $$*" >&2; exit 1; }; \
+		brew install "$$@"; \
+	fi
+
+.PHONY: install-git
+install-git:
+	@set -e; $(install_link) \
 	for name in signing-personal.conf bitwarden-ssh-sign; do \
-		install_link "$$repo/git/$$name" "$$HOME/.config/git/$$name"; \
-	done; \
+		install_link "$(DOTFILES_DIR)/git/$$name" "$$HOME/.config/git/$$name"; \
+	done
+
+.PHONY: install-neovim
+install-neovim:
+	@set -e; $(install_link) \
+	install_link "$(DOTFILES_DIR)/nvim" "$${XDG_CONFIG_HOME:-$$HOME/.config}/nvim"
+
+.PHONY: install-themes
+install-themes:
+	@set -e; $(install_link) \
+	repo="$(DOTFILES_DIR)"; \
 	config_dir="$${XDG_CONFIG_HOME:-$$HOME/.config}"; \
-	install_link "$$repo/nvim" "$$config_dir/nvim"; \
 	ghostty_dir="$$config_dir/ghostty"; \
 	if [ "$(UNAME)" = Darwin ]; then \
 		ghostty_dir="$$HOME/Library/Application Support/com.mitchellh.ghostty"; \
@@ -63,19 +98,6 @@ install:
 	done; \
 	if command -v bat >/dev/null; then \
 		bat cache --build >/dev/null; \
-	fi
-	@set -e; \
-	set --; \
-	if ! nvim --clean --headless '+lua if vim.fn.has("nvim-0.12") == 0 then vim.cmd("cquit") end' +qa >/dev/null 2>&1; then \
-		set -- "$$@" neovim; \
-	fi; \
-	command -v rg >/dev/null || set -- "$$@" ripgrep; \
-	command -v fd >/dev/null || set -- "$$@" fd; \
-	command -v lazygit >/dev/null || set -- "$$@" lazygit; \
-	command -v tree-sitter >/dev/null || set -- "$$@" tree-sitter-cli; \
-	if [ "$$#" -gt 0 ]; then \
-		command -v brew >/dev/null || { echo "Install Homebrew or add these packages to PATH: $$*" >&2; exit 1; }; \
-		brew install "$$@"; \
 	fi
 
 .PHONY: sync

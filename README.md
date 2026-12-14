@@ -16,6 +16,11 @@
 - [The Ultimate vimrc](https://github.com/amix/vimrc)
 - [LazyVim](https://github.com/LazyVim/LazyVim)
 
+## Laptop setup
+
+`make install` runs `install-packages`, `install-git`, `install-neovim`, and
+`install-themes` in that order. You can also run any of those targets on its own.
+
 ## Git signing
 
 `make sync` installs the signing configuration. Repositories under `~/git/personal/`

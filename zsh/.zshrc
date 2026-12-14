@@ -65,8 +65,12 @@ export MISE_OVERRIDE_TOOL_VERSIONS_FILENAMES=none
 # Do not compile missing tools during activate/hook-env (stdout is eval'd).
 export MISE_AUTO_INSTALL=false
 _mise_lazy_init() {
-  eval "$(mise activate zsh)"
   precmd_functions=(${precmd_functions:#_mise_lazy_init})
+  local mise_bin="${commands[mise]:-$HOMEBREW_PREFIX/bin/mise}" activation
+  [[ -x "$mise_bin" ]] || mise_bin="$HOME/.local/bin/mise"
+  if [[ -x "$mise_bin" ]] && activation="$("$mise_bin" activate zsh)"; then
+    eval "$activation"
+  fi
 }
 precmd_functions+=(_mise_lazy_init)
 
@@ -163,7 +167,7 @@ export PATH="${HOMEBREW_PREFIX}/opt/rustup/bin:$PATH"
 
 # Aliases
 source ~/.aliases
-source ~/.untracked-aliases
+[[ ! -r ~/.untracked-aliases ]] || source ~/.untracked-aliases
 
 ##########
 # START  #
@@ -192,5 +196,7 @@ source ~/.untracked-aliases
 eval "$(zoxide init --cmd cd zsh)" # completion
 
 # >>> agterm agent-status >>>
-source '/Users/marco.micera/.config/agterm/agent-status/shell/integration.sh'
+_agterm_integration="${XDG_CONFIG_HOME:-$HOME/.config}/agterm/agent-status/shell/integration.sh"
+[[ ! -r "$_agterm_integration" ]] || source "$_agterm_integration"
+unset _agterm_integration
 # <<< agterm agent-status <<<

@@ -1,58 +1,55 @@
 # Colours follow the macOS appearance: lazygit asks the terminal whether its
 # background is dark or light (colorScheme: auto) and layers darkTheme or
-# lightTheme over theme. The two palettes are Modus Vivendi and Modus Operandi,
-# the same pair the terminal, Neovim and bat use.
+# lightTheme over theme. Colours are from TokyoNight Night and Day.
 gui:
   nerdFontsVersion: "3"
   colorScheme: auto
   theme:
     defaultFgColor:
       - "default"
-  # Modus Vivendi
   darkTheme:
     activeBorderColor:
-      - "#ff6b55"
+      - "#ff9e64"
       - "bold"
     inactiveBorderColor:
-      - "#646464"
+      - "#565f89"
     searchingActiveBorderColor:
-      - "#ff6b55"
+      - "#ff9e64"
       - "bold"
     optionsTextColor:
-      - "#2fafff"
+      - "#7aa2f7"
     selectedLineBgColor:
-      - "#2f447f"
+      - "#283457"
     cherryPickedCommitFgColor:
-      - "#2fafff"
+      - "#1a1b26"
     cherryPickedCommitBgColor:
-      - "#b6a0ff"
+      - "#bb9af7"
     markedBaseCommitFgColor:
-      - "#2fafff"
+      - "#1a1b26"
     markedBaseCommitBgColor:
-      - "#d0bc00"
+      - "#e0af68"
     unstagedChangesColor:
-      - "#ff5f59"
-  # Modus Operandi
+      - "#f7768e"
   lightTheme:
     activeBorderColor:
-      - "#972500"
+      - "#b15c00"
       - "bold"
     inactiveBorderColor:
-      - "#9f9f9f"
+      - "#848cb5"
     searchingActiveBorderColor:
-      - "#972500"
+      - "#b15c00"
       - "bold"
     optionsTextColor:
-      - "#0031a9"
+      - "#2e7de9"
     selectedLineBgColor:
-      - "#c0deff"
+      - "#b7c1e3"
     cherryPickedCommitFgColor:
-      - "#0031a9"
+      - "#e1e2e7"
     cherryPickedCommitBgColor:
-      - "#531ab6"
+      - "#7847bd"
     markedBaseCommitFgColor:
-      - "#0031a9"
+      - "#e1e2e7"
     markedBaseCommitBgColor:
-      - "#6f5500"
+      - "#8c6c3e"
     unstagedChangesColor:
-      - "#a60000"
+      - "#f52a65"

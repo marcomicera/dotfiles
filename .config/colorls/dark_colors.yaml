@@ -1,9 +1,4 @@
-# Modus, following the terminal palette. colorls colors through the rainbow gem,
-# so the plain names (red, blue, ...) are ANSI 30-37 and resolve against whatever
-# the terminal has: Modus Vivendi in dark, Modus Operandi in light. Rainbow has no
-# bright-ANSI names, so the few entries that need a second shade of a colour use
-# its X11 names (violet, lightgray, dimgray, lightcoral, ...), which are fixed
-# tints rather than palette colours.
+# Rainbow's basic ANSI names follow the terminal's TokyoNight Night/Day palette.
 
 # Main Colors
 unrecognized_file: yellow
@@ -22,32 +17,32 @@ chardev:  green
 
 # Access Modes
 write:     magenta
-read:      violet
+read:      yellow
 exec:      cyan
 no_access: red
 
 # Age
 hour_old:    white
-day_old:     lightgray
-no_modifier: dimgray
+day_old:     blue
+no_modifier: magenta
 
 # File Size
 file_large:  red
-file_medium: lightcoral
+file_medium: yellow
 file_small:  green
 
 # Random
 report: green
 user:   cyan
-tree:   lightgray
-empty:  lightgray
+tree:   white
+empty:  white
 error:  red
 normal: white
-inode:  violet
+inode:  magenta
 
 # Git
-addition:     lightgreen
-modification: lightblue
+addition:     green
+modification: blue
 deletion:     red
-untracked:    lightcoral
+untracked:    yellow
 unchanged:    green

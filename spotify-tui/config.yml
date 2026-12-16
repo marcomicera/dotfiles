@@ -1,8 +1,7 @@
 # Sample config file
 
 # The theme colours can be an rgb string of the form "255, 255, 255" or a string that references the colours from your terminal theme: Reset, Black, Red, Green, Yellow, Blue, Magenta, Cyan, Gray, DarkGray, LightRed, LightGreen, LightYellow, LightBlue, LightMagenta, LightCyan, White.
-# Modus, by terminal colour name rather than rgb, so the palette follows the macOS
-# appearance: Modus Vivendi in dark, Modus Operandi in light.
+# Terminal colour names follow the TokyoNight Night/Day ANSI palette.
 theme:
   active: "Cyan"
   banner: "Blue"
@@ -10,7 +9,7 @@ theme:
   error_text: "LightRed"
   hint: "Yellow"
   hovered: "LightMagenta"
-  inactive: "White" # ANSI 15, which is where Modus puts its dim grey
+  inactive: "Gray"
   playbar_background: "Reset"
   playbar_progress: "LightBlue"
   playbar_progress_text: "Cyan"

@@ -1,0 +1,108 @@
+# tcell names for the first 16 ANSI colours (e.g. navy = blue,
+# maroon = red). Both appearances come from the terminal palette.
+k9s:
+  body:
+    fgColor: white
+    bgColor: default
+    logoColor: navy
+    logoColorMsg: white
+    logoColorInfo: teal
+    logoColorWarn: olive
+    logoColorError: maroon
+  prompt:
+    fgColor: white
+    bgColor: default
+    suggestColor: silver
+    border:
+      command: navy
+      default: teal
+  help:
+    fgColor: white
+    bgColor: default
+    sectionColor: purple
+    keyColor: navy
+    numKeyColor: teal
+  frame:
+    title:
+      fgColor: navy
+      bgColor: default
+      highlightColor: purple
+      counterColor: silver
+      filterColor: teal
+    border:
+      fgColor: gray
+      focusColor: navy
+    menu:
+      fgColor: white
+      keyColor: navy
+      numKeyColor: teal
+    crumbs:
+      fgColor: black
+      bgColor: navy
+      activeColor: purple
+    status:
+      newColor: teal
+      modifyColor: olive
+      addColor: navy
+      pendingColor: olive
+      errorColor: maroon
+      highlightColor: purple
+      killColor: maroon
+      completedColor: green
+  info:
+    sectionColor: white
+    fgColor: navy
+  views:
+    table:
+      fgColor: white
+      bgColor: default
+      cursorFgColor: black
+      cursorBgColor: navy
+      markColor: purple
+      header:
+        fgColor: teal
+        bgColor: default
+        sorterColor: purple
+        selectedSortColumnColor: navy
+    xray:
+      fgColor: white
+      bgColor: default
+      cursorColor: navy
+      cursorTextColor: black
+      graphicColor: teal
+    charts:
+      bgColor: default
+      dialBgColor: default
+      chartBgColor: default
+      focusFgColor: black
+      focusBgColor: teal
+      defaultDialColors: [green, maroon]
+      defaultChartColors: [green, maroon]
+      resourceColors:
+        cpu: [navy, teal]
+        mem: [purple, olive]
+    yaml:
+      keyColor: navy
+      valueColor: green
+      colonColor: silver
+    picker:
+      mainColor: white
+      focusColor: navy
+      shortcutColor: teal
+    logs:
+      fgColor: white
+      bgColor: default
+      indicator:
+        fgColor: navy
+        bgColor: default
+        toggleOnColor: green
+        toggleOffColor: gray
+  dialog:
+    fgColor: white
+    bgColor: default
+    buttonFgColor: white
+    buttonBgColor: black
+    buttonFocusFgColor: black
+    buttonFocusBgColor: navy
+    labelFgColor: silver
+    fieldFgColor: white

@@ -4,7 +4,7 @@
   "backgroundOpacity" : 0.8888194499421823,
   "blockedStatusColorHex" : "#FF2600",
   "blockedStatusSoundName" : "Pop",
-  "darkTheme" : "Modus Vivendi",
+  "darkTheme" : "TokyoNight Night",
   "dockBounce" : "once",
   "followSystemAppearance" : true,
   "hiddenInterfaceElements" : [
@@ -21,6 +21,6 @@
   "notificationSoundName" : "Pop",
   "restoreMode" : "none",
   "sidebarBackgroundShift" : 10,
-  "theme" : "Modus Operandi",
+  "theme" : "TokyoNight Day",
   "welcomeShown" : true
 }

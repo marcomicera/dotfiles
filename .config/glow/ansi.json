@@ -21,37 +21,37 @@
   "h1": {
     "prefix": "\u2460 ",
     "color": "4",
-    "background_color": "8",
+    "background_color": "0",
     "bold": true
   },
   "h2": {
     "prefix": "\u2461 ",
     "color": "9",
-    "background_color": "8",
+    "background_color": "0",
     "bold": true
   },
   "h3": {
     "prefix": "\u2462 ",
     "color": "3",
-    "background_color": "8",
+    "background_color": "0",
     "bold": true
   },
   "h4": {
     "prefix": "\u2463 ",
     "color": "2",
-    "background_color": "8",
+    "background_color": "0",
     "bold": true
   },
   "h5": {
     "prefix": "\u2464 ",
     "color": "6",
-    "background_color": "8",
+    "background_color": "0",
     "bold": true
   },
   "h6": {
     "prefix": "\u2465 ",
     "color": "13",
-    "background_color": "8",
+    "background_color": "0",
     "bold": true
   },
   "text": {},
@@ -65,7 +65,7 @@
     "bold": true
   },
   "hr": {
-    "color": "15",
+    "color": "8",
     "format": "\n--------\n"
   },
   "item": {

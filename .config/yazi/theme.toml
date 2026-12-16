@@ -1,10 +1,9 @@
-[mgr]
-# Colours are the 16 ANSI names, not hex, so they come from whatever palette the
-# terminal has: Modus Vivendi in dark, Modus Operandi in light. That is what makes
-# yazi follow the macOS appearance.
-# NOTE: can be combined with tmTheme (sublime colorshceme file) for preview code highlight
-syntect_theme = "~/.config/bat/themes/modus_vivendi.tmTheme"
+# Flavours select matching syntax previews. The UI uses the terminal palette.
+[flavor]
+dark = "tokyonight-night"
+light = "tokyonight-day"
 
+[mgr]
 cwd = { fg = "white", italic = true }
 
 # Hovered

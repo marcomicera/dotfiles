@@ -71,25 +71,12 @@ terminal for plugin icons.
 
 ## Terminal theme
 
-The terminal palette follows macOS appearance: **TokyoNight Day** in Light and
-**TokyoNight Night** in Dark. `make install-themes` links Ghostty and the CLI
-theme files and rebuilds bat's cache. `make install` also installs the app and
-editor configuration. Powerlevel10k, colorls, fzf, Glow, K9s, delta, OpenCode,
-Spotify TUI and vivid's `LS_COLORS` use the terminal palette. Neovim, lazygit,
-bat and Yazi's syntax previews select their own matching variants.
-
-On an existing agterm installation, apply the pair with
-`agtermctl theme set --light 'TokyoNight Day' --dark 'TokyoNight Night'`.
-agterm stores these slots in its own settings; a fresh install seeds them from
-`agterm/settings.json`.
-
-After reverting the theme commit, remove the two dangling `tokyonight_*.tmTheme`
-links from `${XDG_CONFIG_HOME:-$HOME/.config}/bat/themes/`, then rerun
-`make install-themes` to rebuild bat's cache. Restore the previous agterm pair
-with `agtermctl theme set --light 'Modus Operandi' --dark 'Modus Vivendi'`.
-
-The bat and Yazi syntax files come from `extras/sublime` in
-[tokyonight.nvim](https://github.com/folke/tokyonight.nvim/tree/cdc07ac78467a233fd62c493de29a17e0cf2b2b6/extras/sublime).
+`make install` links the Ghostty config, Powerlevel10k prompt, and the theme
+files for bat, colorls, fzf, Glow, lazygit, vivid, and Yazi. It saves any theme
+files it replaces with a `.pre-dotfiles` suffix. On macOS, quit and reopen
+Ghostty after installing. The repo uses Modus Operandi in Light appearance and
+Modus Vivendi in Dark appearance, so machines with different appearance settings
+will show different variants.
 
 Ghostty can also read other local config files. If the installed theme doesn't
 appear, check those files for competing `theme`, `background`, `foreground`, or

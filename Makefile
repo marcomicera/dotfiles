@@ -88,13 +88,10 @@ install-themes:
 	fi; \
 	install_link "$$repo/ghostty/config.ghostty" "$$ghostty_dir/config.ghostty" backup; \
 	install_link "$$repo/zsh/.p10k.zsh" "$$HOME/.p10k.zsh" backup; \
-	for name in bat/config bat/themes/tokyonight_day.tmTheme bat/themes/tokyonight_night.tmTheme \
-		colorls/dark_colors.yaml fzf/config glow/glow.yml glow/ansi.json \
-		k9s/skins/tokyonight.yaml lazygit/config.yml vivid/ansi.ls_colors yazi/theme.toml; do \
+	for name in bat/config bat/themes/modus_operandi.tmTheme bat/themes/modus_vivendi.tmTheme \
+		colorls/dark_colors.yaml fzf/config glow/glow.yml glow/modus.json \
+		lazygit/config.yml vivid/modus.ls_colors yazi/theme.toml; do \
 		install_link "$$repo/.config/$$name" "$$config_dir/$$name" backup; \
-	done; \
-	for name in tokyonight-day.yazi tokyonight-night.yazi; do \
-		install_link "$$repo/.config/yazi/flavors/$$name" "$$config_dir/yazi/flavors/$$name"; \
 	done; \
 	if command -v bat >/dev/null; then \
 		bat cache --build >/dev/null; \

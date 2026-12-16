@@ -5,11 +5,11 @@
 # Specify desired highlighting theme (e.g. "TwoDark"). Run `bat --list-themes`
 # for a list of all available themes.
 # bat >= 0.25 picks between these two from the terminal's own background colour, so bat
-# follows the macOS light/dark switch. Both files come from tokyonight.nvim's
-# extras/sublime and live in themes/ here; after changing them run
+# follows the macOS light/dark switch along with everything else. Both files come from
+# modus-themes.nvim's extras/bat and live in themes/ here; after changing them run
 # `bat cache --build`.
---theme-light="tokyonight_day"
---theme-dark="tokyonight_night"
+--theme-light="modus_operandi"
+--theme-dark="modus_vivendi"
 
 # Enable this to use italic text on the terminal. This is not supported on all
 # terminal emulators (like tmux, by default):

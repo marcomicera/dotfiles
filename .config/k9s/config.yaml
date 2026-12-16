@@ -18,7 +18,6 @@ k9s:
   # Default port forward host
   portForwardAddress: localhost
   ui: # NOTE! [K9s v0.30.0]
-    skin: tokyonight
     # Enable mouse support. Default false
     enableMouse: false
     # Set to true to hide K9s header. Default false

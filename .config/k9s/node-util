@@ -17,19 +17,21 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Deque, Dict, List, Optional, Sequence, Tuple
 
-# ANSI colours inherit the terminal's TokyoNight Night/Day palette.
+# Hardcoded Modus Vivendi palette: these are this plugin's own colours, not a k9s skin.
 COLORS = [
-    "\033[34m",  # blue
-    "\033[32m",  # green
-    "\033[33m",  # yellow
-    "\033[35m",  # magenta
-    "\033[36m",  # cyan
-    "\033[31m",  # red
-    "\033[37m",  # secondary text
-    "\033[39m",  # default foreground
+    "\033[38;2;47;175;255m",  # blue
+    "\033[38;2;68;188;68m",  # green
+    "\033[38;2;208;188;0m",  # yellow
+    "\033[38;2;255;107;85m",  # orange
+    "\033[38;2;182;160;255m",  # magenta
+    "\033[38;2;0;211;208m",  # cyan
+    "\033[38;2;255;95;89m",  # red
+    "\033[38;2;106;228;185m",  # teal
+    "\033[38;2;254;172;208m",  # purple
+    "\033[38;2;152;152;152m",  # white/muted
 ]
-DIM = "\033[37m"
-FG = "\033[39m"
+DIM = "\033[38;2;100;100;100m"
+FG = "\033[38;2;255;255;255m"
 RESET = "\033[0m"
 BOLD = "\033[1m"
 CLEAR = "\033[2J\033[H"
@@ -466,7 +468,7 @@ def main() -> int:
             body.append(f"{DIM}{status}{RESET}")
             body.append("")
         if err:
-            body.append(f"\033[31merror: {err}{RESET}")
+            body.append(f"\033[38;2;197;59;83merror: {err}{RESET}")
             body.append("")
         body.append(
             render_chart(history, cpu_wls, "cpu", chart_w, chart_h, "CPU % of node (stacked by workload)")

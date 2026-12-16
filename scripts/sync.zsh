@@ -39,13 +39,12 @@ magenta "zsh"
   symlink "${CWD}"/zsh ~/.p10k.zsh
   symlink "${CWD}"/zsh ~/.hushlogin # disabled "last login" prompt
   # symlink "${CWD}"/zsh ~/.fzf.zsh 
-  config_dir="${XDG_CONFIG_HOME:-$HOME/.config}"
-  symlink "${CWD}"/.config/bat "${config_dir}/bat/config"
-  symlink "${CWD}"/.config/bat/themes "${config_dir}/bat/themes/tokyonight_day.tmTheme"
-  symlink "${CWD}"/.config/bat/themes "${config_dir}/bat/themes/tokyonight_night.tmTheme"
-  symlink "${CWD}"/.config/fzf "${config_dir}/fzf/config"
-  symlink "${CWD}"/.config/colorls "${config_dir}/colorls/dark_colors.yaml"
-  symlink "${CWD}"/.config/vivid "${config_dir}/vivid/ansi.ls_colors"
+  symlink "${CWD}"/.config/bat ~/.config/bat/config
+  symlink "${CWD}"/.config/bat/themes ~/.config/bat/themes/modus_operandi.tmTheme
+  symlink "${CWD}"/.config/bat/themes ~/.config/bat/themes/modus_vivendi.tmTheme
+  symlink "${CWD}"/.config/fzf ~/.config/fzf/config
+  symlink "${CWD}"/.config/colorls ~/.config/colorls/dark_colors.yaml
+  symlink "${CWD}"/.config/vivid ~/.config/vivid/modus.ls_colors
   if command -v bat >/dev/null 2>&1; then
     bat cache --build >/dev/null
   fi
@@ -216,7 +215,6 @@ if [[ -n ${XDG_CONFIG_HOME} ]]; then
     symlink "${CWD}"/.config/k9s "${XDG_CONFIG_HOME}/k9s/config.yaml"
     symlink "${CWD}"/.config/k9s "${XDG_CONFIG_HOME}/k9s/views.yaml"
     symlink "${CWD}"/.config/k9s "${XDG_CONFIG_HOME}/k9s/node-util"
-    symlink "${CWD}"/.config/k9s/skins "${XDG_CONFIG_HOME}/k9s/skins/tokyonight.yaml"
   )
 fi
 
@@ -228,8 +226,6 @@ if [[ -n ${XDG_CONFIG_HOME} ]]; then
     symlink "${CWD}"/.config/yazi "${XDG_CONFIG_HOME}/yazi/yazi.toml"
     symlink "${CWD}"/.config/yazi "${XDG_CONFIG_HOME}/yazi/keymap.toml"
     symlink "${CWD}"/.config/yazi "${XDG_CONFIG_HOME}/yazi/theme.toml"
-    symlink "${CWD}"/.config/yazi/flavors "${XDG_CONFIG_HOME}/yazi/flavors/tokyonight-day.yazi"
-    symlink "${CWD}"/.config/yazi/flavors "${XDG_CONFIG_HOME}/yazi/flavors/tokyonight-night.yazi"
     symlink "${CWD}"/.config/yazi "${XDG_CONFIG_HOME}/yazi/init.lua"
   )
 fi
@@ -240,7 +236,7 @@ if [[ -n ${XDG_CONFIG_HOME} ]]; then
   (
     set -x
     symlink "${CWD}"/.config/glow "${XDG_CONFIG_HOME}/glow/glow.yml"
-    symlink "${CWD}"/.config/glow "${XDG_CONFIG_HOME}/glow/ansi.json"
+    symlink "${CWD}"/.config/glow "${XDG_CONFIG_HOME}/glow/modus.json"
   )
 fi
 

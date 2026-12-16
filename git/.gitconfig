@@ -42,8 +42,12 @@
 [delta]
     navigate = true # use n and N to move between diff sections
 	side-by-side = true
-	# Syntax uses the terminal's TokyoNight Night/Day ANSI palette. Delta detects
-	# the background to pick readable diff fills for the active appearance.
+	# Colours follow the macOS appearance. detect-dark-light asks the terminal whether
+	# its background is dark or light; `auto` in a style then resolves to delta's own
+	# default for that element on that side, and the ansi syntax theme renders from the
+	# 16 terminal colours, which are Modus Vivendi in dark and Modus Operandi in light.
+	# Note the diff tints are delta's, not Modus's: a gitconfig cannot branch on the
+	# appearance, so exact Modus backgrounds would have pinned one side.
 	detect-dark-light = auto
 	syntax-theme = ansi
 	minus-style = syntax auto
@@ -56,7 +60,7 @@
 	plus-emph-style = syntax auto
 	plus-empty-line-marker-style = syntax auto
 	line-numbers-plus-style = "2"
-	line-numbers-zero-style = "7"
+	line-numbers-zero-style = "15"
 	file-style = "4" bold
 	file-decoration-style = "4" box
 	hunk-header-decoration-style = "13" box

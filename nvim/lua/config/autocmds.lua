@@ -19,6 +19,7 @@ if vim.fn.has("mac") == 1 then
       vim.schedule(function()
         if vim.o.background ~= want then
           vim.o.background = want
+          pcall(vim.cmd.colorscheme, "modus")
         end
       end)
     end)

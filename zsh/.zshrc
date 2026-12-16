@@ -37,9 +37,12 @@ plugins=(
     kubectl
 )
 
-# LS_COLORS for tree and completions, using the terminal's TokyoNight Night/Day palette.
-# Regenerate with: vivid generate ansi > ~/.config/vivid/ansi.ls_colors
-_ls_colors_file="${XDG_CONFIG_HOME:-$HOME/.config}/vivid/ansi.ls_colors"
+# LS_COLORS for tree (and anything else that reads it), from vivid's ansi theme:
+# Matches Neovim / Ghostty / bat / fzf. Regenerated with:
+#   vivid generate ansi > ~/.config/vivid/modus.ls_colors
+# The ansi theme emits the 16 terminal colours instead of hex, so file colours are
+# Modus Vivendi in dark and Modus Operandi in light, like everything else.
+_ls_colors_file="${XDG_CONFIG_HOME:-$HOME/.config}/vivid/modus.ls_colors"
 [[ -r $_ls_colors_file ]] && export LS_COLORS="$(<$_ls_colors_file)"
 unset _ls_colors_file
 
@@ -160,9 +163,9 @@ export TF_PLUGIN_CACHE_DIR="$HOME/.terraform.d/plugin-cache"
 # fuck
 # eval $(thefuck --alias)
 
-# glow (ANSI colours follow the terminal appearance; must be
+# glow (custom Modus style, ANSI colours so it follows the appearance; must be
 # absolute — see glow.yml)
-export GLOW_STYLE="${XDG_CONFIG_HOME:-$HOME/.config}/glow/ansi.json"
+export GLOW_STYLE="${XDG_CONFIG_HOME:-$HOME/.config}/glow/modus.json"
 
 # fzf
 export FZF_DEFAULT_OPTS_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/fzf/config"
